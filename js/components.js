@@ -7,12 +7,16 @@
   const brandSvg = (darkBg) => {
     const textColor = darkBg ? '#FFFFFF' : '#000000';
     const subColor = darkBg ? 'rgba(255,255,255,0.65)' : '#52525B';
+    const c1 = darkBg ? '#52525B' : '#71717A';
+    const c2 = darkBg ? '#A1A1AA' : '#3F3F46';
+    const c3 = darkBg ? '#E4E4E7' : '#18181B';
+    const c4 = darkBg ? '#FFFFFF' : '#000000';
     return `
       <svg width="34" height="22" viewBox="0 0 34 22" fill="none" aria-hidden="true">
-        <rect x="0" y="6" width="4" height="10" rx="1" fill="#004999"/>
-        <rect x="7" y="4" width="4.5" height="14" rx="1" fill="#0066CC"/>
-        <rect x="14.5" y="2" width="5" height="18" rx="1" fill="#0071E3"/>
-        <path d="M23 2H28L33 20H28L23 2Z" fill="#0066CC"/>
+        <rect x="0" y="6" width="4" height="10" rx="1" fill="${c1}"/>
+        <rect x="7" y="4" width="4.5" height="14" rx="1" fill="${c2}"/>
+        <rect x="14.5" y="2" width="5" height="18" rx="1" fill="${c3}"/>
+        <path d="M23 2H28L33 20H28L23 2Z" fill="${c4}"/>
       </svg>
       <span class="wd-brand-wordmark" style="color:${textColor};">ALELABS<span style="color:${subColor};">TECH</span></span>
     `;
