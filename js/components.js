@@ -1,16 +1,16 @@
 /* ==========================================================================
-   ALELABS TECH — Shared Header, Search, Quote Drawer & Enterprise Footer
+   ALELABS TECH - Shared Header, Search, Quote Drawer & Enterprise Footer
    ========================================================================== */
 (function () {
   const currentPage = window.location.pathname.split('/').pop() || 'index.html';
 
   const brandSvg = (darkBg) => {
     const textColor = darkBg ? '#FFFFFF' : '#000000';
-    const subColor = darkBg ? 'rgba(255,255,255,0.65)' : '#52525B';
-    const c1 = darkBg ? '#52525B' : '#71717A';
-    const c2 = darkBg ? '#A1A1AA' : '#3F3F46';
-    const c3 = darkBg ? '#E4E4E7' : '#18181B';
-    const c4 = darkBg ? '#FFFFFF' : '#000000';
+    const subColor = darkBg ? 'rgba(255,255,255,0.68)' : '#555863';
+    const c1 = '#004999';
+    const c2 = '#0066CC';
+    const c3 = '#0071E3';
+    const c4 = darkBg ? '#38BDF8' : '#002D62';
     return `
       <svg width="34" height="22" viewBox="0 0 34 22" fill="none" aria-hidden="true">
         <rect x="0" y="6" width="4" height="10" rx="1" fill="${c1}"/>
@@ -25,9 +25,10 @@
   const navLinks = [
     { href: 'products.html', label: 'Products' },
     { href: 'service.html', label: 'Services' },
-    { href: 'solutions.html', label: 'Solutions' },
+    { href: 'school-infrastructure.html', label: 'Schools' },
+    { href: 'case-studies.html', label: 'Case Studies' },
+    { href: 'maintenance.html', label: 'Maintenance' },
     { href: 'pricing.html', label: 'Pricing' },
-    { href: 'guidelines.html', label: 'Guidelines' },
     { href: 'contact.html', label: 'Contact' }
   ];
 
@@ -47,18 +48,22 @@
     { category: 'Service', title: 'Enterprise Networking & Wi-Fi 6', url: 'service-networking.html' },
     { category: 'Service', title: 'Computer Lab Setup (5–40 PCs)', url: 'service-lab.html' },
     { category: 'Service', title: 'Hikvision Biometric Access Control', url: 'contact.html#quote' },
+    { category: 'Education', title: 'School Infrastructure | Labs, Campus Wi-Fi & Security', url: 'school-infrastructure.html' },
+    { category: 'Support', title: 'Maintenance Contracts & SLA Retainers', url: 'maintenance.html' },
+    { category: 'Proof', title: 'Case Studies & Before/After Installations', url: 'case-studies.html' },
+    { category: 'Document', title: 'Alelabs Tech Company Profile (PDF Download)', url: 'Alelabs-Tech-Company-Profile.pdf' },
     { category: 'Solution', title: 'Computer Labs, Campus Networking & Security', url: 'solutions.html' },
-    { category: 'Pricing', title: 'Transparent Pricing in RWF', url: 'pricing.html' },
+    { category: 'Pricing', title: 'Pricing & Supplier Margin Policy (RWF)', url: 'pricing.html' },
     { category: 'Guide', title: '6-Step Service Process & Site Survey', url: 'guidelines.html' },
-    { category: 'Hardware', title: 'AIR-AP1800AX — AX Wi-Fi 6 Access Point', url: 'products.html#wireless' },
-    { category: 'Hardware', title: 'AIR-APO1200 — Outdoor Dual-Band Access Point', url: 'products.html#wireless' },
-    { category: 'Hardware', title: 'AIR-R3000AX — Wi-Fi 6 Cloud Router', url: 'products.html#wireless' },
-    { category: 'Hardware', title: 'E1000-24P+4CF — 24FE Full PoE Switch', url: 'products.html#switches' },
-    { category: 'Hardware', title: 'E2000-24GP+8CF — 24GE Full PoE+ Switch', url: 'products.html#switches' },
-    { category: 'Hardware', title: 'E300-8GP+2SFP — 8GE Full PoE+ Switch', url: 'products.html#switches' },
-    { category: 'Hardware', title: 'SFP-SM-1G — 1G SFP Fiber Module 1310nm', url: 'products.html#cabling' },
-    { category: 'Hardware', title: 'CAB-CAT6UTP-1M — 1M Cat6 Patch Cable', url: 'products.html#cabling' },
-    { category: 'Hardware', title: 'CAT6-RJ45-UTP — RJ45 Connector 100-Pack', url: 'products.html#cabling' }
+    { category: 'Hardware', title: 'AIR-AP1800AX: AX Wi-Fi 6 Access Point', url: 'products.html#wireless' },
+    { category: 'Hardware', title: 'AIR-APO1200: Outdoor Dual-Band Access Point', url: 'products.html#wireless' },
+    { category: 'Hardware', title: 'AIR-R3000AX: Wi-Fi 6 Cloud Router', url: 'products.html#wireless' },
+    { category: 'Hardware', title: 'E1000-24P+4CF: 24FE Full PoE Switch', url: 'products.html#switches' },
+    { category: 'Hardware', title: 'E2000-24GP+8CF: 24GE Full PoE+ Switch', url: 'products.html#switches' },
+    { category: 'Hardware', title: 'E300-8GP+2SFP: 8GE Full PoE+ Switch', url: 'products.html#switches' },
+    { category: 'Hardware', title: 'SFP-SM-1G: 1G SFP Fiber Module 1310nm', url: 'products.html#cabling' },
+    { category: 'Hardware', title: 'CAB-CAT6UTP-1M: 1M Cat6 Patch Cable', url: 'products.html#cabling' },
+    { category: 'Hardware', title: 'CAT6-RJ45-UTP: RJ45 Connector 100-Pack', url: 'products.html#cabling' }
   ];
 
   const topbarHTML = `
@@ -66,13 +71,15 @@
   <div class="wd-topbar">
     <div class="wd-topbar-inner">
       <div>
-        Alelabs Tech Kigali — 24/7 Certified CCTV, Enterprise Networking &amp; Computer Lab Specialists.
-        <a href="guidelines.html" class="ms-1">Learn More</a>
+        Alelabs Tech Kigali: Certified CCTV, Enterprise Networking &amp; School Infrastructure.
+        <a href="case-studies.html" class="ms-1">View Case Studies</a>
       </div>
       <div class="wd-topbar-right">
-        <a href="products.html">Hardware Catalog</a>
+        <a href="Alelabs-Tech-Company-Profile.pdf" download="Alelabs-Tech-Company-Profile.pdf">Company Profile (PDF)</a>
         <span class="wd-topbar-sep">|</span>
-        <a href="solutions.html">Alelabs for Business</a>
+        <a href="maintenance.html">Maintenance SLAs</a>
+        <span class="wd-topbar-sep">|</span>
+        <a href="products.html">Hardware Catalog</a>
       </div>
     </div>
   </div>
@@ -162,9 +169,9 @@
           <ul class="wd-footer-list">
             <li><a href="service-cctv.html">CCTV &amp; Surveillance</a></li>
             <li><a href="service-networking.html">Enterprise Networking &amp; Wi-Fi</a></li>
-            <li><a href="service-lab.html">Computer Lab Setup</a></li>
+            <li><a href="school-infrastructure.html">School Infrastructure &amp; Labs</a></li>
+            <li><a href="maintenance.html">Maintenance Contracts &amp; SLAs</a></li>
             <li><a href="contact.html#quote">Biometric Access Control</a></li>
-            <li><a href="solutions.html">School &amp; Business Solutions</a></li>
           </ul>
         </div>
         <div>
@@ -174,26 +181,25 @@
             <li><a href="products.html#wireless">Wi-Fi 6 Access Points</a></li>
             <li><a href="products.html#switches">Managed PoE+ Switches</a></li>
             <li><a href="products.html#cabling">Fiber &amp; Cat6 Cabling</a></li>
-            <li><a href="pricing.html">RWF Pricing Guide</a></li>
-            <li><a href="service.html">Service Packages</a></li>
+            <li><a href="pricing.html">RWF Pricing &amp; Margin Policy</a></li>
           </ul>
         </div>
         <div>
-          <h6>Company</h6>
+          <h6>Company &amp; Proof</h6>
           <ul class="wd-footer-list">
-            <li><a href="index.html">Home</a></li>
+            <li><a href="case-studies.html">Detailed Case Studies</a></li>
+            <li><a href="case-studies.html#before-after">Before &amp; After Gallery</a></li>
+            <li><a href="Alelabs-Tech-Company-Profile.pdf" download="Alelabs-Tech-Company-Profile.pdf">Company Profile (PDF)</a></li>
             <li><a href="solutions.html">Alelabs for Business</a></li>
             <li><a href="guidelines.html">6-Step Service Process</a></li>
-            <li><a href="contact.html">Gisozi Office Location</a></li>
-            <li><a href="contact.html#quote">Request Site Survey</a></li>
           </ul>
         </div>
         <div>
           <h6>Support</h6>
           <ul class="wd-footer-list">
-            <li><a href="contact.html">Get Help &amp; Support</a></li>
-            <li><a href="guidelines.html">Installation Guidelines</a></li>
-            <li><a href="pricing.html">Complete vs Setup-Only</a></li>
+            <li><a href="contact.html">Gisozi Office &amp; Support</a></li>
+            <li><a href="maintenance.html">Preventative Care SLAs</a></li>
+            <li><a href="contact.html#quote">60-Second Quote Request</a></li>
           </ul>
           <div class="wd-footer-support-box">
             <strong>Direct Support &amp; WhatsApp:</strong>
@@ -205,15 +211,16 @@
             <a href="https://wa.me/250733108186" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
             <a href="mailto:alelabssupport@gmail.com" aria-label="Email"><i class="bi bi-envelope"></i></a>
             <a href="contact.html" aria-label="Office Location"><i class="bi bi-geo-alt"></i></a>
-            <a href="products.html" aria-label="Hardware Catalog"><i class="bi bi-hdd-network"></i></a>
+            <a href="Alelabs-Tech-Company-Profile.pdf" download="Alelabs-Tech-Company-Profile.pdf" aria-label="Download Company Profile"><i class="bi bi-file-earmark-arrow-down"></i></a>
           </div>
         </div>
       </div>
       <div class="wd-footer-bottom">
         <div class="wd-footer-legal">
-          <a href="guidelines.html">Service Guidelines</a>
-          <a href="pricing.html">Transparent Pricing</a>
-          <a href="solutions.html">School &amp; Enterprise</a>
+          <a href="case-studies.html">Case Studies</a>
+          <a href="school-infrastructure.html">School Infrastructure</a>
+          <a href="maintenance.html">Maintenance Contracts</a>
+          <a href="pricing.html">Pricing Policy</a>
           <a href="contact.html">Gisozi, Gasabo, Kigali</a>
         </div>
         <div>&copy; 2026 Alelabs Tech. All rights reserved.</div>
@@ -424,7 +431,7 @@
     const lines = items.length
       ? items.map(i => `- ${i.name} (Qty: ${i.qty})`).join('\n')
       : 'General IT / Hardware Quote Inquiry';
-    const subject = encodeURIComponent('Alelabs Tech — Hardware & Installation Quote');
+    const subject = encodeURIComponent('Alelabs Tech | Hardware & Installation Quote');
     const body = encodeURIComponent(`Hello Alelabs Tech Team,\n\nPlease provide a quote for:\n\n${lines}\n\nLocation: Kigali`);
     window.location.href = `mailto:alelabssupport@gmail.com?subject=${subject}&body=${body}`;
   });

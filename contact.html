@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>Contact Us — Alelabs Tech</title>
+  <title>Contact Us | Alelabs Tech</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
@@ -16,7 +16,7 @@
   <div class="wd-container text-center">
     <div class="wd-page-hero-kicker">Contact &amp; Support</div>
     <h1>Get in Touch with Alelabs Tech</h1>
-    <p>We're ready to support your CCTV, networking, computer lab, and biometric access needs — anywhere in Kigali and across Rwanda.</p>
+    <p>We're ready to support your CCTV, networking, computer lab, and biometric access needs anywhere in Kigali and across Rwanda.</p>
   </div>
 </div>
 
@@ -58,16 +58,32 @@
             </div>
           </div>
         </div>
-        <a href="https://maps.google.com/?q=Gisozi+Gasabo+Kigali" target="_blank" rel="noopener noreferrer" class="wd-btn wd-btn-outline-dark w-100">
-          <i class="bi bi-map"></i> Open Gisozi Location in Google Maps
-        </a>
+        <div class="d-flex gap-2 flex-column">
+          <a href="https://maps.google.com/?q=Gisozi+Gasabo+Kigali" target="_blank" rel="noopener noreferrer" class="wd-btn wd-btn-outline-dark w-100">
+            <i class="bi bi-map"></i> Open Gisozi Location in Google Maps
+          </a>
+          <a href="Alelabs-Tech-Company-Profile.pdf" download="Alelabs-Tech-Company-Profile.pdf" class="wd-btn wd-btn-black w-100">
+            <i class="bi bi-file-earmark-arrow-down"></i> Download Company Profile (PDF)
+          </a>
+        </div>
       </div>
 
       <div>
         <div class="wd-form-panel mb-4">
-          <h2 style="font-size:22px;font-weight:700;margin:0 0 6px;">Send Us a Message</h2>
-          <p style="font-size:14px;color:var(--wd-muted);margin:0 0 24px;">We respond on WhatsApp within 10 minutes. Formal proposals and itemized quotes can also be requested by email.</p>
+          <h2 style="font-size:22px;font-weight:700;margin:0 0 6px;">60-Second Quote &amp; Message</h2>
+          <p style="font-size:14px;color:var(--wd-muted);margin:0 0 20px;">Pick a service, share your phone or WhatsApp, and get an itemized quote separating labor from hardware cost.</p>
           <form id="contact-form" novalidate>
+            <div class="mb-3">
+              <span class="wd-label">1. What do you need?</span>
+              <div class="wd-preset-group" role="group" aria-label="Service Quick Select">
+                <button type="button" class="wd-preset-btn active" data-cservice="CCTV Installation">CCTV Cameras</button>
+                <button type="button" class="wd-preset-btn" data-cservice="Network & Wi-Fi 6">Wi-Fi &amp; Network</button>
+                <button type="button" class="wd-preset-btn" data-cservice="School Infrastructure & Lab">School Lab</button>
+                <button type="button" class="wd-preset-btn" data-cservice="Maintenance Contract SLA">Maintenance SLA</button>
+                <button type="button" class="wd-preset-btn" data-cservice="Hikvision Access Control">Biometric Access</button>
+              </div>
+              <input type="hidden" id="cService" name="service" value="CCTV Installation">
+            </div>
             <div class="row g-3">
               <div class="col-md-6">
                 <label class="wd-label" for="cName">Your Name *</label>
@@ -78,31 +94,19 @@
                 <input id="cPhone" type="tel" name="phone" class="wd-input" placeholder="0733108186" required>
               </div>
               <div class="col-12">
-                <label class="wd-label" for="cEmail">Email (optional for WhatsApp, recommended for Email)</label>
+                <label class="wd-label" for="cEmail">Email (only needed for email quotes)</label>
                 <input id="cEmail" type="email" name="email" class="wd-input" placeholder="you@example.com">
               </div>
               <div class="col-12">
-                <label class="wd-label" for="cService">Service Needed</label>
-                <select id="cService" name="service" class="wd-input">
-                  <option value="">Select a service</option>
-                  <option>CCTV Installation</option>
-                  <option>Network Solutions &amp; Wi-Fi 6</option>
-                  <option>Computer Lab Setup</option>
-                  <option>Hikvision Access Control</option>
-                  <option>Hardware Purchase Inquiry</option>
-                  <option>General Inquiry</option>
-                </select>
-              </div>
-              <div class="col-12">
-                <label class="wd-label" for="cMsg">Message *</label>
-                <textarea id="cMsg" name="message" class="wd-input" rows="5" placeholder="How can we help?" required></textarea>
+                <label class="wd-label" for="cMsg">Site Details &amp; Location (optional)</label>
+                <textarea id="cMsg" name="message" class="wd-input" rows="3" placeholder="e.g. Kacyiru office, 8 cameras, or request a free site survey"></textarea>
               </div>
               <div class="col-12 d-flex flex-wrap gap-3 pt-2">
+                <button type="button" id="contact-wa-btn" class="wd-btn wd-btn-whatsapp" style="flex:1;min-width:170px;">
+                  <i class="fab fa-whatsapp"></i> Get Quote on WhatsApp
+                </button>
                 <button type="button" id="contact-email-btn" class="wd-btn wd-btn-black" style="flex:1;min-width:170px;">
                   <i class="bi bi-envelope"></i> Send by Email
-                </button>
-                <button type="button" id="contact-wa-btn" class="wd-btn wd-btn-whatsapp" style="flex:1;min-width:170px;">
-                  <i class="fab fa-whatsapp"></i> Send on WhatsApp
                 </button>
               </div>
               <div class="col-12">
@@ -134,46 +138,59 @@
 <script>
   (function () {
     const f = document.getElementById('contact-form');
+    const cServiceInput = document.getElementById('cService');
     const feedback = document.getElementById('contactFeedback');
 
-    function validateContact() {
+    document.querySelectorAll('[data-cservice]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-cservice]').forEach((b) => b.classList.toggle('active', b === btn));
+        cServiceInput.value = btn.getAttribute('data-cservice');
+      });
+    });
+
+    function validateContact(requireEmail) {
       const name = f.name.value.trim();
       const phone = f.phone.value.trim();
-      const msg = f.message.value.trim();
-      if (!name || !phone || !msg) {
+      const email = f.email.value.trim();
+      if (!name || !phone) {
         feedback.className = 'wd-feedback error';
-        feedback.textContent = 'Please provide your name, phone/WhatsApp number, and message.';
+        feedback.textContent = 'Please provide your name and phone / WhatsApp number.';
+        return null;
+      }
+      if (requireEmail && (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))) {
+        feedback.className = 'wd-feedback error';
+        feedback.textContent = 'Please enter a valid email address to send via email.';
         return null;
       }
       return {
         name,
         phone,
-        email: f.email.value.trim() || 'Not provided',
+        email: email || 'Not provided',
         service: f.service.value || 'General Inquiry',
-        message: msg
+        message: f.message.value.trim() || 'Free site survey requested'
       };
     }
 
     document.getElementById('contact-wa-btn').addEventListener('click', function () {
-      const d = validateContact();
+      const d = validateContact(false);
       if (!d) return;
       feedback.className = 'wd-feedback success';
       feedback.textContent = 'Opening WhatsApp...';
       const msg = encodeURIComponent(
-        `Hello Alelabs Tech!\nName: ${d.name}\nPhone: ${d.phone}\nService: ${d.service}\nMessage: ${d.message}`
+        `Hello Alelabs Tech!\nName: ${d.name}\nPhone: ${d.phone}\nService: ${d.service}\nDetails: ${d.message}`
       );
       window.open('https://wa.me/250733108186?text=' + msg, '_blank', 'noopener,noreferrer');
     });
 
     document.getElementById('contact-email-btn').addEventListener('click', function () {
-      const d = validateContact();
+      const d = validateContact(true);
       if (!d) return;
       feedback.className = 'wd-feedback success';
       feedback.textContent = 'Opening email client to alelabssupport@gmail.com...';
       const body = encodeURIComponent(
-        `Name: ${d.name}\nPhone: ${d.phone}\nEmail: ${d.email}\nService: ${d.service}\nMessage: ${d.message}`
+        `Name: ${d.name}\nPhone: ${d.phone}\nEmail: ${d.email}\nService: ${d.service}\nDetails: ${d.message}`
       );
-      window.location.href = `mailto:alelabssupport@gmail.com?subject=${encodeURIComponent('Inquiry from Website: ' + d.service)}&body=${body}`;
+      window.location.href = `mailto:alelabssupport@gmail.com?subject=${encodeURIComponent('Quick Quote: ' + d.service)}&body=${body}`;
     });
   })();
 </script>
