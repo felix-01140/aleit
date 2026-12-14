@@ -7,10 +7,10 @@
   const brandSvg = (darkBg) => {
     const textColor = darkBg ? '#FFFFFF' : '#000000';
     const subColor = darkBg ? 'rgba(255,255,255,0.68)' : '#555863';
-    const c1 = '#004999';
-    const c2 = '#0066CC';
-    const c3 = '#0071E3';
-    const c4 = darkBg ? '#38BDF8' : '#002D62';
+    const c1 = darkBg ? '#52525B' : '#000000';
+    const c2 = darkBg ? '#71717A' : '#27272A';
+    const c3 = darkBg ? '#A1A1AA' : '#52525B';
+    const c4 = darkBg ? '#FFFFFF' : '#71717A';
     return `
       <svg width="34" height="22" viewBox="0 0 34 22" fill="none" aria-hidden="true">
         <rect x="0" y="6" width="4" height="10" rx="1" fill="${c1}"/>
@@ -203,12 +203,12 @@
           </ul>
           <div class="wd-footer-support-box">
             <strong>Direct Support &amp; WhatsApp:</strong>
-            <span class="tabular-nums">+250 733 108 186</span><br>
+            <span class="tabular-nums">+250 788 612 171</span><br>
             <span>alelabssupport@gmail.com</span><br>
             <span>Mon – Sun: 8:00 AM – 7:00 PM CAT</span>
           </div>
           <div class="wd-footer-social">
-            <a href="https://wa.me/250733108186" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+            <a href="https://wa.me/250788612171" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
             <a href="mailto:alelabssupport@gmail.com" aria-label="Email"><i class="bi bi-envelope"></i></a>
             <a href="contact.html" aria-label="Office Location"><i class="bi bi-geo-alt"></i></a>
             <a href="Alelabs-Tech-Company-Profile.pdf" download="Alelabs-Tech-Company-Profile.pdf" aria-label="Download Company Profile"><i class="bi bi-file-earmark-arrow-down"></i></a>
@@ -423,7 +423,7 @@
       ? items.map(i => `- ${i.name} (Qty: ${i.qty})`).join('\n')
       : 'General IT / Hardware Quote Inquiry';
     const msg = encodeURIComponent(`Hello Alelabs Tech! Please send a quote for:\n\n${lines}`);
-    window.open('https://wa.me/250733108186?text=' + msg, '_blank', 'noopener,noreferrer');
+    window.open('https://wa.me/250788612171?text=' + msg, '_blank', 'noopener,noreferrer');
   });
 
   document.getElementById('wdDrawerEmailBtn')?.addEventListener('click', function () {

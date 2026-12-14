@@ -16,16 +16,21 @@
   --wd-surface-alt: #ebedf0;
   --wd-border: #e5e7eb;
   --wd-border-dark: rgba(255, 255, 255, 0.16);
-  --wd-blue: #0066cc;
-  --wd-blue-bright: #0071e3;
-  --wd-blue-dark: #004999;
-  --wd-blue-tint: #eef5fc;
-  --wd-green: #15803d;
+  --wd-blue: #111111;
+  --wd-blue-bright: #000000;
+  --wd-blue-dark: #000000;
+  --wd-blue-tint: #f4f4f5;
+  --wd-green: #111111;
+  --wd-muted: #52525b;
+  --wd-subtle: #71717a;
+  --wd-surface: #f4f4f5;
+  --wd-surface-alt: #e4e4e7;
+  --wd-border: #e4e4e7;
   --wd-radius-btn: 5px;
   --wd-radius-card: 12px;
   --wd-radius-tile: 14px;
-  --wd-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.05);
-  --wd-shadow-md: 0 10px 30px rgba(0, 0, 0, 0.12);
+  --wd-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.06);
+  --wd-shadow-md: 0 10px 30px rgba(0, 0, 0, 0.16);
   --wd-ease: cubic-bezier(0.16, 1, 0.3, 1);
   --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-body: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -48,6 +53,19 @@ body {
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  position: relative;
+}
+
+/* Global subtle gritty film grain overlay across the entire site */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9998;
+  opacity: 0.055;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  background-repeat: repeat;
 }
 
 h1, h2, h3, h4, h5, h6 {
@@ -61,12 +79,33 @@ h1, h2, h3, h4, h5, h6 {
   font-variant-numeric: tabular-nums;
 }
 
-/* ---- PHOTO CONTAINERS (FULL NATURAL COLOR) ---- */
+/* ---- GRITTY BLACK & WHITE PHOTOGRAPHY + TEXTURE ---- */
+img {
+  filter: grayscale(100%) contrast(1.14) brightness(0.98);
+}
+
 .wd-photo-frame {
   position: relative;
   border-radius: 12px;
   overflow: hidden;
   border: 1px solid var(--wd-border);
+  background: #111111;
+}
+.wd-photo-frame::after,
+.wd-legacy-media::after,
+.wd-biz-media::after,
+.wd-about-img::after,
+.wd-ba-compare::after,
+.wd-page-hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0.14;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23g)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
 }
 
 /* ---- ACCESSIBILITY FOCUS ---- */
@@ -75,7 +114,7 @@ button:focus-visible,
 input:focus-visible,
 select:focus-visible,
 textarea:focus-visible {
-  outline: 2px solid var(--wd-blue-bright);
+  outline: 2px solid var(--wd-black);
   outline-offset: 2px;
 }
 
@@ -436,14 +475,14 @@ textarea:focus-visible {
   transform: translateY(-1px);
 }
 .wd-btn-whatsapp {
-  background: #15803d;
+  background: #111111;
   color: var(--wd-white);
-  border-color: #15803d;
+  border-color: #111111;
 }
 .wd-btn-whatsapp:hover {
-  background: #166534;
+  background: #27272a;
   color: var(--wd-white);
-  border-color: #166534;
+  border-color: #27272a;
   transform: translateY(-1px);
 }
 .wd-link-underline {
@@ -459,19 +498,30 @@ textarea:focus-visible {
   transition: color 0.15s;
 }
 .wd-link-underline:hover {
-  color: var(--wd-blue);
+  color: var(--wd-black);
 }
 
 /* ---- HERO SECTION (WD STYLE WITH 4 BOTTOM TABS) ---- */
 .wd-hero {
   position: relative;
-  background: #0d1522;
+  background: #09090b;
   color: var(--wd-white);
   overflow: hidden;
   min-height: 580px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+}
+.wd-hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.12;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='h'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23h)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
 }
 .wd-hero-bg-layer {
   position: absolute;
@@ -484,6 +534,7 @@ textarea:focus-visible {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  filter: grayscale(100%) contrast(1.18) brightness(0.84);
   opacity: 0;
   transform: scale(1.03);
   transition: opacity 0.65s var(--wd-ease), transform 1.2s var(--wd-ease);
@@ -498,15 +549,15 @@ textarea:focus-visible {
   z-index: 1;
   background: linear-gradient(
     90deg,
-    rgba(9, 14, 24, 0.88) 0%,
-    rgba(9, 14, 24, 0.62) 45%,
-    rgba(9, 14, 24, 0.18) 100%
+    rgba(0, 0, 0, 0.92) 0%,
+    rgba(10, 10, 10, 0.62) 45%,
+    rgba(0, 0, 0, 0.22) 100%
   ),
   linear-gradient(
     180deg,
-    rgba(9, 14, 24, 0.18) 0%,
-    rgba(9, 14, 24, 0.06) 58%,
-    rgba(9, 14, 24, 0.88) 100%
+    rgba(0, 0, 0, 0.22) 0%,
+    rgba(0, 0, 0, 0.08) 58%,
+    rgba(0, 0, 0, 0.9) 100%
   );
 }
 .wd-hero-content-wrap {
@@ -698,11 +749,11 @@ textarea:focus-visible {
   background: rgba(255, 255, 255, 0.94);
   padding: 10px;
 }
-.wd-tile-blue { background: linear-gradient(145deg, #071b3c 0%, #0b4db8 100%); }
-.wd-tile-crimson { background: linear-gradient(145deg, #3d0b19 0%, #a81b3d 100%); }
-.wd-tile-purple { background: linear-gradient(145deg, #240d3b 0%, #5e2498 100%); }
-.wd-tile-indigo { background: linear-gradient(145deg, #0f1e4c 0%, #1d4ed8 100%); }
-.wd-tile-slate { background: linear-gradient(145deg, #17202e 0%, #3b4b63 100%); }
+.wd-tile-blue { background: linear-gradient(145deg, #09090b 0%, #27272a 100%); }
+.wd-tile-crimson { background: linear-gradient(145deg, #18181b 0%, #3f3f46 100%); }
+.wd-tile-purple { background: linear-gradient(145deg, #000000 0%, #262626 100%); }
+.wd-tile-indigo { background: linear-gradient(145deg, #141416 0%, #323238 100%); }
+.wd-tile-slate { background: linear-gradient(145deg, #1f1f23 0%, #4b4b52 100%); }
 
 .wd-category-label {
   font-family: var(--font-display);
@@ -732,9 +783,10 @@ textarea:focus-visible {
   box-shadow: var(--wd-shadow-md);
 }
 .wd-legacy-media {
+  position: relative;
   aspect-ratio: 4 / 3;
   overflow: hidden;
-  background: #0b1120;
+  background: #111111;
 }
 .wd-legacy-media img {
   width: 100%;
@@ -913,6 +965,7 @@ textarea:focus-visible {
   flex-direction: column;
 }
 .wd-biz-media {
+  position: relative;
   aspect-ratio: 16 / 9;
   border-radius: var(--wd-radius-card);
   overflow: hidden;
@@ -954,6 +1007,7 @@ textarea:focus-visible {
   display: block;
 }
 .wd-about-img {
+  position: relative;
   aspect-ratio: 1 / 1;
   border-radius: var(--wd-radius-tile);
   overflow: hidden;
@@ -1036,8 +1090,8 @@ textarea:focus-visible {
   transition: border-color 0.15s, box-shadow 0.15s;
 }
 .wd-input:focus {
-  border-color: var(--wd-blue);
-  box-shadow: 0 0 0 3px rgba(0, 102, 204, 0.14);
+  border-color: var(--wd-black);
+  box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.12);
   outline: none;
 }
 .wd-feedback {
@@ -1050,15 +1104,15 @@ textarea:focus-visible {
 }
 .wd-feedback.success {
   display: block;
-  background: #ecfdf5;
-  color: #065f46;
-  border: 1px solid #a7f3d0;
+  background: #f4f4f5;
+  color: #111111;
+  border: 1px solid #d4d4d8;
 }
 .wd-feedback.error {
   display: block;
-  background: #fef2f2;
-  color: #991b1b;
-  border: 1px solid #fecaca;
+  background: #18181b;
+  color: #ffffff;
+  border: 1px solid #18181b;
 }
 
 /* ---- INNER PAGE HERO BANNER ---- */
@@ -1070,13 +1124,17 @@ textarea:focus-visible {
   padding: 64px 0 56px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.14);
 }
+.wd-page-hero > .wd-container {
+  position: relative;
+  z-index: 3;
+}
 .wd-page-hero-kicker {
   font-family: var(--font-display);
   font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: #60a5fa;
+  color: #d4d4d8;
   margin-bottom: 10px;
 }
 .wd-page-hero h1 {
@@ -1286,7 +1344,7 @@ textarea:focus-visible {
   position: relative;
   aspect-ratio: 16 / 10;
   overflow: hidden;
-  background: #0d1522;
+  background: #111111;
   user-select: none;
 }
 .wd-ba-compare img {
