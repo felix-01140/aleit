@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Technology Partners | Alelabs Tech</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Explore 36 global networking, CCTV security, cybersecurity, hardware, cloud, and cabling technology partners deployed by Alelabs Tech in Kigali, Rwanda.">
+  <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="wd-page-hero">
+  <div class="wd-container text-center">
+    <div class="wd-page-hero-kicker">Technology Ecosystem</div>
+    <h1>Our Technology &amp; Hardware Partners</h1>
+    <p>We source, deploy, configure, and maintain proven equipment and software across 36 global technology brands for homes, businesses, and schools in Rwanda.</p>
+    <div class="mt-4 d-flex gap-3 justify-content-center flex-wrap">
+      <a href="#directory" class="wd-btn wd-btn-white">Browse All Partners</a>
+      <a href="contact.html#quote" class="wd-btn wd-btn-outline-white">Request Brand Quote</a>
+    </div>
+  </div>
+</div>
+
+<section class="wd-section" id="directory">
+  <div class="wd-container">
+    <div class="wd-partners-toolbar">
+      <div class="wd-seg-bar" role="tablist" aria-label="Filter partners by technology category">
+        <button type="button" class="wd-seg-btn active" data-partner-filter="all">All (36)</button>
+        <button type="button" class="wd-seg-btn" data-partner-filter="networking">Networking</button>
+        <button type="button" class="wd-seg-btn" data-partner-filter="security">Security &amp; CCTV</button>
+        <button type="button" class="wd-seg-btn" data-partner-filter="cybersecurity">Cybersecurity</button>
+        <button type="button" class="wd-seg-btn" data-partner-filter="hardware">Computers &amp; Storage</button>
+        <button type="button" class="wd-seg-btn" data-partner-filter="cloud">Cloud &amp; OS</button>
+        <button type="button" class="wd-seg-btn" data-partner-filter="cabling">Chips &amp; Cabling</button>
+      </div>
+      <div class="wd-partners-search-wrap">
+        <i class="bi bi-search" aria-hidden="true"></i>
+        <input type="search" id="partnerSearch" class="wd-partners-search" placeholder="Search partner (e.g. Cisco, Hikvision, Dell)..." aria-label="Search technology partners">
+      </div>
+    </div>
+
+    <div class="d-flex align-items-center justify-content-between mb-3" style="font-size:13.5px;color:var(--wd-muted);">
+      <span id="partnerCountText" class="tabular-nums">Showing 36 technology partners</span>
+      <span>Click any brand to add to your quote list</span>
+    </div>
+
+    <div class="wd-partners-full-grid" id="partnersGrid"></div>
+    <div id="partnersEmpty" class="d-none text-center py-5" style="background:var(--wd-surface);border:1px solid var(--wd-border);border-radius:12px;">
+      <p style="font-size:15px;color:var(--wd-muted);margin:0 0 14px;">No partner matched your search. We can still source most enterprise IT brands on request.</p>
+      <button type="button" class="wd-btn wd-btn-blue" id="partnerResetBtn">Show All Partners</button>
+    </div>
+  </div>
+</section>
+
+<section class="wd-section-gray text-center">
+  <div class="wd-container" style="max-width:680px;">
+    <h2 style="font-size:30px;font-weight:700;margin:0 0 12px;">Need a Specific Brand or Bulk Supply?</h2>
+    <p style="font-size:15.5px;color:var(--wd-muted);margin:0 0 28px;">Send us the model number or project goal. We verify stock pricing with local and regional distributors before quoting.</p>
+    <div class="d-flex gap-3 justify-content-center flex-wrap">
+      <a href="contact.html#quote" class="wd-btn wd-btn-blue">Request a Quote</a>
+      <a href="https://wa.me/250788612171?text=Hello%20Alelabs%20Tech!%20I%20would%20like%20to%20inquire%20about%20a%20technology%20partner%20or%20hardware%20supply." target="_blank" rel="noopener noreferrer" class="wd-btn wd-btn-whatsapp">
+        <i class="fab fa-whatsapp"></i> WhatsApp 0788612171
+      </a>
+    </div>
+  </div>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/components.js"></script>
+<script>
+  (function () {
+    const categoryLabels = {
+      networking: 'Networking & Wi-Fi',
+      security: 'Security & CCTV',
+      cybersecurity: 'Cybersecurity',
+      hardware: 'Computers & Storage',
+      cloud: 'Cloud & OS',
+      cabling: 'Chips & Cabling'
+    };
+
+    const partners = [
+      // Networking & Wi-Fi (6)
+      { name: 'Cisco', initials: 'CS', color: '#049fd9', cat: 'networking', desc: 'Enterprise routing, core switching, VLANs, and campus wireless backbones.' },
+      { name: 'Ubiquiti UniFi', initials: 'UI', color: '#0559c9', cat: 'networking', desc: 'Cloud-managed Wi-Fi 6 access points, PoE switches, and wireless bridges.' },
+      { name: 'MikroTik', initials: 'MT', color: '#293241', cat: 'networking', desc: 'Bandwidth management, dual-WAN failover routers, and hotspot gateways.' },
+      { name: 'Aruba Networks', initials: 'AR', color: '#ff8300', cat: 'networking', desc: 'High-density school, hotel, and corporate wireless access infrastructure.' },
+      { name: 'TP-Link Omada', initials: 'TP', color: '#009999', cat: 'networking', desc: 'Cost-effective managed business Wi-Fi, VPN routers, and PoE+ switches.' },
+      { name: 'Huawei Enterprise', initials: 'HW', color: '#cf0a2c', cat: 'networking', desc: 'Carrier-grade optical switches, Wi-Fi 6 APs, and fiber campus cores.' },
+
+      // Security & CCTV (6)
+      { name: 'Hikvision', initials: 'HK', color: '#d62828', cat: 'security', desc: 'HD and 4K IP cameras, smart NVR recorders, and fingerprint access terminals.' },
+      { name: 'Dahua Technology', initials: 'DH', color: '#e63946', cat: 'security', desc: 'Perimeter night-vision CCTV, intercoms, and commercial video surveillance.' },
+      { name: 'Axis Communications', initials: 'AX', color: '#b45309', cat: 'security', desc: 'High-durability network cameras and intelligent entrance monitoring.' },
+      { name: 'ZKTeco', initials: 'ZK', color: '#0f766e', cat: 'security', desc: 'Staff time attendance, RFID card readers, and biometric door controllers.' },
+      { name: 'Honeywell Security', initials: 'HN', color: '#dc2626', cat: 'security', desc: 'Integrated intrusion alarms, access controls, and commercial safety systems.' },
+      { name: 'Hanwha Vision', initials: 'HV', color: '#ea580c', cat: 'security', desc: 'Warehouse and campus multi-sensor IP surveillance cameras.' },
+
+      // Cybersecurity (6)
+      { name: 'Fortinet', initials: 'FN', color: '#da291c', cat: 'cybersecurity', desc: 'FortiGate next-gen firewalls, secure SD-WAN, and office VPN protection.' },
+      { name: 'Palo Alto Networks', initials: 'PA', color: '#f04e23', cat: 'cybersecurity', desc: 'Zero-trust network security and threat prevention for enterprise links.' },
+      { name: 'Sophos', initials: 'SP', color: '#005eb8', cat: 'cybersecurity', desc: 'Unified firewalls, endpoint antivirus, and school web-filtering appliances.' },
+      { name: 'Check Point', initials: 'CP', color: '#e11d48', cat: 'cybersecurity', desc: 'Perimeter gateway defense and encrypted remote access solutions.' },
+      { name: 'SonicWall', initials: 'SW', color: '#f97316', cat: 'cybersecurity', desc: 'SME office firewalls, DPI threat blocking, and multi-branch VPNs.' },
+      { name: 'Cloudflare', initials: 'CF', color: '#f38020', cat: 'cybersecurity', desc: 'DNS protection, zero-trust remote access, and web performance security.' },
+
+      // Computers, Servers & Storage (6)
+      { name: 'Dell Technologies', initials: 'DL', color: '#007db8', cat: 'hardware', desc: 'Business desktops, OptiPlex lab PCs, PowerEdge servers, and monitors.' },
+      { name: 'HP', initials: 'HP', color: '#0096d6', cat: 'hardware', desc: 'ProBook laptops, classroom workstations, and office LaserJet printers.' },
+      { name: 'Lenovo', initials: 'LV', color: '#e2231a', cat: 'hardware', desc: 'ThinkPad fleets, durable school lab desktops, and rack servers.' },
+      { name: 'Western Digital', initials: 'WD', color: '#1d4ed8', cat: 'hardware', desc: 'Surveillance-rated Purple HDDs for NVR storage and enterprise backups.' },
+      { name: 'Synology', initials: 'SY', color: '#334155', cat: 'hardware', desc: 'Office NAS file servers, automated local backups, and camera storage.' },
+      { name: 'APC by Schneider', initials: 'AP', color: '#16a34a', cat: 'hardware', desc: 'Rack UPS battery backups and surge protection for switches and servers.' },
+
+      // Cloud, OS & Collaboration (6)
+      { name: 'Microsoft', initials: 'MS', color: '#00a4ef', cat: 'cloud', desc: 'Windows imaging, Microsoft 365 productivity, and server licensing.' },
+      { name: 'Google Cloud', initials: 'GC', color: '#1a73e8', cat: 'cloud', desc: 'Google Workspace for Education, cloud backups, and managed email.' },
+      { name: 'AWS', initials: 'AW', color: '#ff9900', cat: 'cloud', desc: 'Scalable cloud storage, offsite backups, and hybrid networking.' },
+      { name: 'Zoom', initials: 'ZM', color: '#2d8cff', cat: 'cloud', desc: 'Boardroom video conferencing and hybrid classroom setups.' },
+      { name: 'VMware', initials: 'VM', color: '#475569', cat: 'cloud', desc: 'Server virtualization for local school and office application hosts.' },
+      { name: 'Logitech', initials: 'LG', color: '#0284c7', cat: 'cloud', desc: 'Meeting room cameras, microphones, and lab workstation peripherals.' },
+
+      // Processors, Cabling & Power (6)
+      { name: 'Intel', initials: 'IN', color: '#0071c5', cat: 'cabling', desc: 'Core workstation processors and reliable Gigabit server NICs.' },
+      { name: 'AMD', initials: 'AM', color: '#18181b', cat: 'cabling', desc: 'Ryzen desktop performance and efficient EPYC server platforms.' },
+      { name: 'Corning Optical', initials: 'CO', color: '#0369a1', cat: 'cabling', desc: 'Single-mode and multi-mode fiber cabling for campus backbones.' },
+      { name: 'CommScope', initials: 'CM', color: '#1e3a8a', cat: 'cabling', desc: 'Certified Cat6/Cat6A structured cabling, patch panels, and racks.' },
+      { name: 'D-Link', initials: 'DK', color: '#0d9488', cat: 'cabling', desc: 'Commercial patch cables, unmanaged switches, and fiber media converters.' },
+      { name: 'Netgear', initials: 'NG', color: '#4f46e5', cat: 'cabling', desc: 'Smart managed PoE switches and rackmount office distribution gear.' }
+    ];
+
+    const grid = document.getElementById('partnersGrid');
+    const emptyEl = document.getElementById('partnersEmpty');
+    const countText = document.getElementById('partnerCountText');
+    const searchInput = document.getElementById('partnerSearch');
+    const filterBtns = document.querySelectorAll('[data-partner-filter]');
+    let activeCat = 'all';
+
+    function render() {
+      const q = (searchInput.value || '').trim().toLowerCase();
+      const filtered = partners.filter((p) => {
+        const matchCat = activeCat === 'all' || p.cat === activeCat;
+        const matchQuery =
+          !q ||
+          p.name.toLowerCase().includes(q) ||
+          p.desc.toLowerCase().includes(q) ||
+          categoryLabels[p.cat].toLowerCase().includes(q);
+        return matchCat && matchQuery;
+      });
+
+      countText.textContent = `Showing ${filtered.length} of ${partners.length} technology partners`;
+      emptyEl.classList.toggle('d-none', filtered.length > 0);
+      grid.classList.toggle('d-none', filtered.length === 0);
+
+      grid.innerHTML = filtered
+        .map(
+          (p) => `
+          <article class="wd-partner-card">
+            <div class="wd-partner-card-top">
+              <span class="wd-partner-mark" style="background:${p.color};" aria-hidden="true">${p.initials}</span>
+              <div style="min-width:0;">
+                <div class="wd-partner-card-name">${p.name}</div>
+                <div class="wd-partner-card-cat">${categoryLabels[p.cat]}</div>
+              </div>
+            </div>
+            <p class="wd-partner-card-desc">${p.desc}</p>
+            <div class="wd-partner-card-foot">
+              <span style="color:var(--wd-subtle);">Supply &amp; Setup</span>
+              <button type="button" class="wd-partner-action" data-quote-brand="${p.name}" data-quote-cat="${categoryLabels[p.cat]}">+ Add to Quote</button>
+            </div>
+          </article>
+        `
+        )
+        .join('');
+
+      grid.querySelectorAll('[data-quote-brand]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const brand = btn.getAttribute('data-quote-brand');
+          const cat = btn.getAttribute('data-quote-cat');
+          window.alelabsAddToQuote(`${brand} (${cat})`, cat);
+        });
+      });
+    }
+
+    filterBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeCat = btn.getAttribute('data-partner-filter');
+        filterBtns.forEach((b) => b.classList.toggle('active', b === btn));
+        render();
+      });
+    });
+
+    searchInput.addEventListener('input', render);
+    document.getElementById('partnerResetBtn').addEventListener('click', () => {
+      activeCat = 'all';
+      searchInput.value = '';
+      filterBtns.forEach((b) => b.classList.toggle('active', b.getAttribute('data-partner-filter') === 'all'));
+      render();
+    });
+
+    // Respect URL hash (e.g. partners.html#networking)
+    const hash = window.location.hash.replace('#', '');
+    if (hash && categoryLabels[hash]) {
+      activeCat = hash;
+      filterBtns.forEach((b) => b.classList.toggle('active', b.getAttribute('data-partner-filter') === hash));
+    }
+
+    render();
+  })();
+</script>
+</body>
+</html>

@@ -5,12 +5,12 @@
   const currentPage = window.location.pathname.split('/').pop() || 'index.html';
 
   const brandSvg = (darkBg) => {
-    const textColor = darkBg ? '#FFFFFF' : '#000000';
-    const subColor = darkBg ? 'rgba(255,255,255,0.68)' : '#555863';
-    const c1 = darkBg ? '#52525B' : '#000000';
-    const c2 = darkBg ? '#71717A' : '#27272A';
-    const c3 = darkBg ? '#A1A1AA' : '#52525B';
-    const c4 = darkBg ? '#FFFFFF' : '#71717A';
+    const textColor = darkBg ? '#FFFFFF' : '#0B1526';
+    const subColor = darkBg ? 'rgba(255,255,255,0.72)' : '#526071';
+    const c1 = '#004999';
+    const c2 = '#0066CC';
+    const c3 = '#0071E3';
+    const c4 = darkBg ? '#38BDF8' : '#00A3E0';
     return `
       <svg width="34" height="22" viewBox="0 0 34 22" fill="none" aria-hidden="true">
         <rect x="0" y="6" width="4" height="10" rx="1" fill="${c1}"/>
@@ -23,20 +23,18 @@
   };
 
   const navLinks = [
+    { href: 'solutions.html', label: 'Solutions' },
     { href: 'products.html', label: 'Products' },
-    { href: 'service.html', label: 'Services' },
-    { href: 'school-infrastructure.html', label: 'Schools' },
-    { href: 'case-studies.html', label: 'Case Studies' },
-    { href: 'maintenance.html', label: 'Maintenance' },
     { href: 'pricing.html', label: 'Pricing' },
+    { href: 'partners.html', label: 'Partners' },
     { href: 'contact.html', label: 'Contact' }
   ];
 
   function isActive(href) {
     if (href === currentPage) return 'active';
     if (
-      href === 'service.html' &&
-      ['service-cctv.html', 'service-networking.html', 'service-lab.html'].includes(currentPage)
+      href === 'solutions.html' &&
+      ['service.html', 'service-cctv.html', 'service-networking.html', 'service-lab.html', 'school-infrastructure.html', 'case-studies.html', 'maintenance.html'].includes(currentPage)
     ) {
       return 'active';
     }
@@ -44,15 +42,15 @@
   }
 
   const catalogSearchIndex = [
-    { category: 'Service', title: 'CCTV Installation & 4K Surveillance', url: 'service-cctv.html' },
-    { category: 'Service', title: 'Enterprise Networking & Wi-Fi 6', url: 'service-networking.html' },
-    { category: 'Service', title: 'Computer Lab Setup (5–40 PCs)', url: 'service-lab.html' },
-    { category: 'Service', title: 'Hikvision Biometric Access Control', url: 'contact.html#quote' },
+    { category: 'Solution', title: 'CCTV Installation & 4K Surveillance', url: 'service-cctv.html' },
+    { category: 'Solution', title: 'Enterprise Networking & Wi-Fi 6', url: 'service-networking.html' },
+    { category: 'Solution', title: 'Computer Lab Setup (5-40 PCs)', url: 'service-lab.html' },
+    { category: 'Solution', title: 'Access Controls (Fingerprint & RFID)', url: 'contact.html#quote' },
     { category: 'Education', title: 'School Infrastructure | Labs, Campus Wi-Fi & Security', url: 'school-infrastructure.html' },
+    { category: 'Partners', title: 'Technology Partners (36+ Global Brands)', url: 'partners.html' },
     { category: 'Support', title: 'Maintenance Contracts & SLA Retainers', url: 'maintenance.html' },
     { category: 'Proof', title: 'Case Studies & Before/After Installations', url: 'case-studies.html' },
     { category: 'Document', title: 'Alelabs Tech Company Profile (PDF Download)', url: 'Alelabs-Tech-Company-Profile.pdf' },
-    { category: 'Solution', title: 'Computer Labs, Campus Networking & Security', url: 'solutions.html' },
     { category: 'Pricing', title: 'Pricing & Supplier Margin Policy (RWF)', url: 'pricing.html' },
     { category: 'Guide', title: '6-Step Service Process & Site Survey', url: 'guidelines.html' },
     { category: 'Hardware', title: 'AIR-AP1800AX: AX Wi-Fi 6 Access Point', url: 'products.html#wireless' },
@@ -66,23 +64,10 @@
     { category: 'Hardware', title: 'CAT6-RJ45-UTP: RJ45 Connector 100-Pack', url: 'products.html#cabling' }
   ];
 
+  const quoteHref = currentPage === 'index.html' ? '#quote' : 'contact.html#quote';
+
   const topbarHTML = `
   <div id="spinner"><div class="wd-spinner"></div></div>
-  <div class="wd-topbar">
-    <div class="wd-topbar-inner">
-      <div>
-        Alelabs Tech Kigali: Certified CCTV, Enterprise Networking &amp; School Infrastructure.
-        <a href="case-studies.html" class="ms-1">View Case Studies</a>
-      </div>
-      <div class="wd-topbar-right">
-        <a href="Alelabs-Tech-Company-Profile.pdf" download="Alelabs-Tech-Company-Profile.pdf">Company Profile (PDF)</a>
-        <span class="wd-topbar-sep">|</span>
-        <a href="maintenance.html">Maintenance SLAs</a>
-        <span class="wd-topbar-sep">|</span>
-        <a href="products.html">Hardware Catalog</a>
-      </div>
-    </div>
-  </div>
   <header class="wd-header" id="wdHeader">
     <div class="wd-nav-container">
       <a href="index.html" class="wd-brand" aria-label="Alelabs Tech Home">
@@ -92,16 +77,14 @@
         ${navLinks.map(l => `<li><a href="${l.href}" class="${isActive(l.href)}">${l.label}</a></li>`).join('')}
       </ul>
       <div class="wd-nav-actions">
-        <a href="contact.html" class="wd-icon-btn" title="Contact & Support" aria-label="Contact & Support">
-          <i class="bi bi-person" style="font-size:19px;"></i>
-        </a>
+        <button type="button" class="wd-icon-btn" id="wdSearchToggle" title="Search" aria-label="Search Products and Services">
+          <i class="bi bi-search" style="font-size:16px;"></i>
+        </button>
         <button type="button" class="wd-icon-btn" id="wdQuoteDrawerBtn" title="Quote List" aria-label="Open Quote List">
           <i class="bi bi-bag" style="font-size:17px;"></i>
           <span class="wd-quote-count empty" id="wdQuoteCount">0</span>
         </button>
-        <button type="button" class="wd-icon-btn" id="wdSearchToggle" title="Search" aria-label="Search Products and Services">
-          <i class="bi bi-search" style="font-size:16px;"></i>
-        </button>
+        <a href="${quoteHref}" class="wd-btn wd-btn-blue d-none d-md-inline-flex" style="padding:9px 18px;font-size:13.5px;">Get a Quote</a>
         <button type="button" class="wd-hamburger" id="wdHamburger" aria-label="Toggle Menu">
           <i class="bi bi-list" style="font-size:24px;"></i>
         </button>
@@ -111,7 +94,7 @@
       <div class="wd-search-inner">
         <div class="wd-search-input-wrap">
           <i class="bi bi-search" style="font-size:18px;color:var(--wd-muted);"></i>
-          <input type="search" id="wdSearchInput" class="wd-search-input" placeholder="Search CCTV, Wi-Fi 6 routers, PoE+ switches, computer labs, pricing..." autocomplete="off">
+          <input type="search" id="wdSearchInput" class="wd-search-input" placeholder="Search solutions, CCTV, Wi-Fi 6, partners, switches, pricing..." autocomplete="off">
           <button type="button" class="wd-icon-btn" id="wdSearchClose" aria-label="Close Search">
             <i class="bi bi-x-lg" style="font-size:16px;"></i>
           </button>
@@ -171,7 +154,7 @@
             <li><a href="service-networking.html">Enterprise Networking &amp; Wi-Fi</a></li>
             <li><a href="school-infrastructure.html">School Infrastructure &amp; Labs</a></li>
             <li><a href="maintenance.html">Maintenance Contracts &amp; SLAs</a></li>
-            <li><a href="contact.html#quote">Biometric Access Control</a></li>
+            <li><a href="contact.html#quote">Access Controls</a></li>
           </ul>
         </div>
         <div>
@@ -187,11 +170,11 @@
         <div>
           <h6>Company &amp; Proof</h6>
           <ul class="wd-footer-list">
-            <li><a href="case-studies.html">Detailed Case Studies</a></li>
-            <li><a href="case-studies.html#before-after">Before &amp; After Gallery</a></li>
+            <li><a href="partners.html">Technology Partners</a></li>
+            <li><a href="case-studies.html">Case Studies</a></li>
+            <li><a href="guidelines.html">6-Step Process</a></li>
             <li><a href="Alelabs-Tech-Company-Profile.pdf" download="Alelabs-Tech-Company-Profile.pdf">Company Profile (PDF)</a></li>
-            <li><a href="solutions.html">Alelabs for Business</a></li>
-            <li><a href="guidelines.html">6-Step Service Process</a></li>
+            <li><a href="solutions.html">All Solutions</a></li>
           </ul>
         </div>
         <div>
@@ -205,7 +188,7 @@
             <strong>Direct Support &amp; WhatsApp:</strong>
             <span class="tabular-nums">+250 788 612 171</span><br>
             <span>alelabssupport@gmail.com</span><br>
-            <span>Mon – Sun: 8:00 AM – 7:00 PM CAT</span>
+            <span>Mon - Sun: 8:00 AM - 7:00 PM CAT</span>
           </div>
           <div class="wd-footer-social">
             <a href="https://wa.me/250788612171" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
@@ -217,10 +200,11 @@
       </div>
       <div class="wd-footer-bottom">
         <div class="wd-footer-legal">
+          <a href="partners.html">Partners</a>
           <a href="case-studies.html">Case Studies</a>
           <a href="school-infrastructure.html">School Infrastructure</a>
-          <a href="maintenance.html">Maintenance Contracts</a>
-          <a href="pricing.html">Pricing Policy</a>
+          <a href="maintenance.html">Maintenance</a>
+          <a href="pricing.html">Pricing</a>
           <a href="contact.html">Gisozi, Gasabo, Kigali</a>
         </div>
         <div>&copy; 2026 Alelabs Tech. All rights reserved.</div>
